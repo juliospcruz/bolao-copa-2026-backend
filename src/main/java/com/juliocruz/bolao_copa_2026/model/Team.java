@@ -9,6 +9,7 @@ import lombok.*;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
+@ToString // Ajuda a debugar no console do IntelliJ
 public class Team {
 
     @Id
@@ -18,8 +19,9 @@ public class Team {
     @Column(nullable = false, unique = true)
     private String name;
 
+    @Column(name = "flag_url") // Garante o mapeamento correto da coluna no banco
     private String flagUrl;
 
     @Column(name = "group_letter", length = 1)
-    private String groupLetter; // Ex: A, B, C...
+    private String groupLetter;
 }

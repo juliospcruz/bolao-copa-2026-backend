@@ -39,7 +39,7 @@ public class DataInitializer {
                 jogoPassado.setAwayTeam(argentina);
                 jogoPassado.setHomeScore(2); // Resultado Real: 2
                 jogoPassado.setAwayScore(1); // Resultado Real: 1
-                jogoPassado.setDateTime(LocalDateTime.now().minusDays(1));
+                jogoPassado.setMatchDate(LocalDateTime.now().minusDays(1));
                 jogoPassado.setPhase(Phase.GROUP_STAGE);
                 matchRepository.save(jogoPassado);
 
