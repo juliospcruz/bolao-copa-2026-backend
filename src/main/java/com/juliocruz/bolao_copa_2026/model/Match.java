@@ -2,6 +2,7 @@ package com.juliocruz.bolao_copa_2026.model;
 
 import jakarta.persistence.*;
 import lombok.*;
+
 import java.time.LocalDateTime;
 
 @Entity
@@ -10,35 +11,44 @@ import java.time.LocalDateTime;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-@ToString // Adicionado para facilitar o debug no console do IntelliJ
+@ToString
 public class Match {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
+    // Time da casa
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "home_team_id")
     private Team homeTeam;
 
-    @ManyToOne
+    // Time visitante
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "away_team_id")
     private Team awayTeam;
 
+    // Gols time da casa
     @Column(name = "home_score")
     private Integer homeScore;
 
+    // Gols time visitante
     @Column(name = "away_score")
     private Integer awayScore;
 
-    // Sincronizado com a coluna match_date do PostgreSQL
+    // Data e horário da partida
     @Column(name = "match_date", nullable = false)
     private LocalDateTime matchDate;
 
-    // Sincronizado com a coluna stadium do PostgreSQL
+    // Estádio
     @Column(name = "stadium")
     private String stadium;
 
+    // Cidade da partida
+    @Column(name = "city")
+    private String city;
+
+    // Fase do campeonato
     @Enumerated(EnumType.STRING)
     @Column(name = "phase")
     private Phase phase;
